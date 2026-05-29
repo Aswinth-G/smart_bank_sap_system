@@ -1,0 +1,24 @@
+{
+	"sap.app": {
+		"id": "bank",
+		"type": "application",
+		"title": "Smart Banking System"
+	},
+	"sap.ui5": {
+		"resources": {
+			"js": []
+		},
+		"rootView": {
+			"viewName": "bank.view.Loan",
+			"type": "XML",
+			"async": true
+		},
+		"dependencies": {
+			"minUI5Version": "1.120",
+			"libs": {
+				"sap.m": {}
+			}
+		},
+		"flexBundle": false
+	}
+}

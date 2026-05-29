@@ -1,0 +1,38 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="bank.controller.App">
+
+    <App id="appShell">
+        <pages>
+            <Page title="Smart Banking System">
+                <content>
+                    <VBox class="sapUiSmallMargin">
+                        <Title text="Smart Banking Cash Flow and Loan Management" level="H1"/>
+                        <Text text="Use the tabs below to navigate between customer, loan, and dashboard features." class="sapUiSmallMarginTop"/>
+                        <IconTabBar class="sapUiMediumMarginTop">
+                            <items>
+                                <IconTabFilter text="Dashboard" icon="sap-icon://overview-chart">
+                                    <content>
+                                        <mvc:XMLView viewName="bank.view.Dashboard"/>
+                                    </content>
+                                </IconTabFilter>
+                                <IconTabFilter text="Customer" icon="sap-icon://customer">
+                                    <content>
+                                        <mvc:XMLView viewName="bank.view.Customer"/>
+                                    </content>
+                                </IconTabFilter>
+                                <IconTabFilter text="Loan" icon="sap-icon://loan">
+                                    <content>
+                                        <mvc:XMLView viewName="bank.view.Loan"/>
+                                    </content>
+                                </IconTabFilter>
+                            </items>
+                        </IconTabBar>
+                    </VBox>
+                </content>
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

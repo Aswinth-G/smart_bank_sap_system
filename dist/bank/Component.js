@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent"],function(n){"use strict";return n.extend("bank.Component",{metadata:{manifest:"json"},init:function(){n.prototype.init.apply(this,arguments)}})});
+//# sourceMappingURL=Component.js.map

@@ -1,0 +1,106 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="bank.controller.Customer">
+
+    <VBox class="sapUiSmallMargin customerPage" width="700px">
+
+        <Title text="Customer &amp; Account Management" level="H2"/>
+
+        <HBox fitContainer="true" class="sapUiMediumMarginTop">
+
+            <VBox width="48%" class="sapUiSmallMarginEnd">
+
+                <Label text="Customer Name"/>
+                <Input id="customerName" placeholder="Enter customer name"/>
+
+                <Label text="Phone" class="sapUiSmallMarginTop"/>
+                <Input id="customerPhone" type="Tel" placeholder="Enter phone"/>
+
+                <Label text="Email" class="sapUiSmallMarginTop"/>
+                <Input id="customerEmail" type="Email" placeholder="Enter email"/>
+
+                <Label text="Address" class="sapUiSmallMarginTop"/>
+                <TextArea id="customerAddress" rows="3" placeholder="Enter address"/>
+
+                <Button
+                    text="Create Customer"
+                    press="onCreateCustomer"
+                    type="Accept"
+                    class="sapUiSmallMarginTop"/>
+
+            </VBox>
+
+            <VBox width="48%">
+
+                <Label text="Account Type"/>
+                <Select id="accountType" selectedKey="Savings">
+                    <items>
+                        <core:Item key="Savings" text="Savings"/>
+                        <core:Item key="Current" text="Current"/>
+                    </items>
+                </Select>
+
+                <Label text="Initial Deposit" class="sapUiSmallMarginTop"/>
+                <Input id="initialDeposit" type="Number" placeholder="Enter amount"/>
+
+                <Button
+                    text="Open Account"
+                    press="onOpenAccount"
+                    type="Emphasized"
+                    class="sapUiSmallMarginTop"/>
+
+                <Text text="Enter a customer name and create the customer before opening an account." class="sapUiMediumMarginTop"/>
+
+            </VBox>
+
+        </HBox>
+
+        <Title text="Customers" level="H3" class="sapUiMediumMarginTop"/>
+        <Table items="{/customers}">
+            <columns>
+                <Column><Text text="Customer ID"/></Column>
+                <Column><Text text="Name"/></Column>
+                <Column><Text text="Phone"/></Column>
+                <Column><Text text="Email"/></Column>
+                <Column><Text text="Address"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{customer_id}"/>
+                        <Text text="{name}"/>
+                        <Text text="{phone}"/>
+                        <Text text="{email}"/>
+                        <Text text="{address}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <Title text="Accounts" level="H3" class="sapUiMediumMarginTop"/>
+        <Table items="{/accounts}">
+            <columns>
+                <Column><Text text="Account ID"/></Column>
+                <Column><Text text="Customer"/></Column>
+                <Column><Text text="Type"/></Column>
+                <Column><Text text="Balance"/></Column>
+                <Column><Text text="Status"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{account_id}"/>
+                        <Text text="{customer_name}"/>
+                        <Text text="{account_type}"/>
+                        <Text text="{balance}"/>
+                        <Text text="{status}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+    </VBox>
+
+</mvc:View>

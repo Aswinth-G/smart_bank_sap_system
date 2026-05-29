@@ -1,0 +1,154 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="bank.controller.Dashboard">
+
+    <App>
+
+        <pages>
+
+            <Page title="Smart Banking Dashboard">
+
+                <content>
+
+                    <VBox
+                        class="sapUiSmallMargin"
+                        width="500px">
+
+                        <Title text="Bank Transaction System"/>
+
+                        <Label text="Customer Name"/>
+                        <Input id="customerName"/>
+
+                        <Label text="Current Balance"/>
+                        <Input
+                            id="customerBalance"
+                            type="Number"/>
+
+                        <Label text="Transaction Amount"/>
+                        <Input
+                            id="transactionAmount"
+                            type="Number"/>
+
+                        <HBox class="sapUiSmallMarginTop">
+
+                            <Button
+                                text="Deposit"
+                                press="onDeposit"
+                                type="Accept"
+                                class="sapUiTinyMarginEnd"/>
+
+                            <Button
+                                text="Withdraw"
+                                press="onWithdraw"
+                                type="Reject"/>
+
+                        </HBox>
+
+                        <!-- KPI Dashboard -->
+
+                        <HBox class="sapUiMediumMarginTop">
+
+                            <GenericTile
+                                class="sapUiTinyMarginEnd"
+                                header="Total Deposits">
+
+                                <TileContent>
+
+                                    <NumericContent
+                                        value="{/totalDeposits}"
+                                        scale="INR"
+                                        indicator="Up"/>
+
+                                </TileContent>
+
+                            </GenericTile>
+
+                            <GenericTile
+                                class="sapUiTinyMarginEnd"
+                                header="Total Withdrawals">
+
+                                <TileContent>
+
+                                    <NumericContent
+                                        value="{/totalWithdrawals}"
+                                        scale="INR"
+                                        indicator="Down"/>
+
+                                </TileContent>
+
+                            </GenericTile>
+
+                            <GenericTile
+                                header="Cash Flow">
+
+                                <TileContent>
+
+                                    <NumericContent
+                                        value="{/cashFlow}"
+                                        scale="INR"/>
+
+                                </TileContent>
+
+                            </GenericTile>
+
+                        </HBox>
+
+                        <!-- Transaction Table -->
+
+                        <Title
+                            text="Transaction Records"
+                            class="sapUiMediumMarginTop"/>
+
+                        <Table items="{/transactions}">
+
+                            <columns>
+
+                                <Column>
+                                    <Text text="Customer"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Type"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Amount"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Balance"/>
+                                </Column>
+
+                            </columns>
+
+                            <items>
+
+                                <ColumnListItem>
+
+                                    <cells>
+
+                                        <Text text="{name}"/>
+                                        <Text text="{type}"/>
+                                        <Text text="{amount}"/>
+                                        <Text text="{balance}"/>
+
+                                    </cells>
+
+                                </ColumnListItem>
+
+                            </items>
+
+                        </Table>
+
+                    </VBox>
+
+                </content>
+
+            </Page>
+
+        </pages>
+
+    </App>
+
+</mvc:View>

@@ -1,0 +1,32 @@
+{
+  "sap.app": {
+    "id": "bank",
+    "type": "application",
+    "title": "Smart Banking System"
+  },
+
+  "sap.ui5": {
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "rootView": {
+      "viewName": "bank.view.App",
+      "type": "XML",
+      "async": true
+    },
+
+    "dependencies": {
+      "minUI5Version": "1.120",
+      "libs": {
+        "sap.m": {}
+      }
+    }
+
+  }
+}

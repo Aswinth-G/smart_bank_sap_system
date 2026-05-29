@@ -1,0 +1,70 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="bank.controller.Loan">
+
+    <VBox class="sapUiSmallMargin loanPage">
+
+        <Title text="Loan Management System" level="H2"/>
+
+        <HBox fitContainer="true" class="sapUiMediumMarginTop">
+
+            <VBox width="45%" class="sapUiSmallMarginEnd">
+
+                <Label text="Customer Name"/>
+                <Input id="loanCustomer" placeholder="Enter customer name"/>
+
+                <Label text="Loan Amount"/>
+                <Input id="loanAmount" type="Number" placeholder="Loan amount"/>
+
+                <Label text="Interest Rate (%)"/>
+                <Input id="interestRate" type="Number" placeholder="Annual rate"/>
+
+                <Label text="Loan Duration (Years)"/>
+                <Input id="loanYears" type="Number" placeholder="Years"/>
+
+                <Button
+                    text="Calculate EMI"
+                    press="onCalculateEMI"
+                    type="Emphasized"
+                    class="sapUiSmallMarginTop"/>
+
+                <Text
+                    id="emiResult"
+                    class="sapUiMediumMarginTop"/>
+
+                <Button
+                    text="Approve Loan"
+                    press="onApproveLoan"
+                    type="Accept"
+                    class="sapUiSmallMarginTop"/>
+
+            </VBox>
+
+            <VBox width="55%">
+                <Title text="Loan Records" level="H3" class="sapUiMediumMarginTop"/>
+                <Table items="{/loans}">
+                    <columns>
+                        <Column><Text text="Customer"/></Column>
+                        <Column><Text text="Loan"/></Column>
+                        <Column><Text text="EMI"/></Column>
+                        <Column><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{customer}"/>
+                                <Text text="{amount}"/>
+                                <Text text="{emi}"/>
+                                <Text text="{status}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+</mvc:View>

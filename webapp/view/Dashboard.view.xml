@@ -1,0 +1,146 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="bank.controller.Dashboard">
+
+    <VBox
+        class="sapUiSmallMargin dashboardPage">
+
+        <Title text="Bank Transaction Dashboard" level="H2"/>
+
+        <HBox fitContainer="true" class="sapUiMediumMarginTop">
+
+            <VBox width="45%" class="sapUiSmallMarginEnd">
+
+                <Label text="Account ID"/>
+                <Input id="accountId" placeholder="Enter account ID"/>
+
+                <Label text="Customer Name"/>
+                <Input id="customerName" placeholder="Enter customer name"/>
+
+                <Label text="Current Balance"/>
+                <Input id="customerBalance" type="Number" placeholder="Balance"/>
+
+                <Label text="Transaction Amount"/>
+                <Input id="transactionAmount" type="Number" placeholder="Amount"/>
+
+                <HBox class="sapUiSmallMarginTop">
+                    <Button
+                        text="Deposit"
+                        press="onDeposit"
+                        type="Accept"
+                        class="sapUiTinyMarginEnd"/>
+                    <Button
+                        text="Withdraw"
+                        press="onWithdraw"
+                        type="Reject"/>
+                </HBox>
+
+            </VBox>
+
+            <VBox width="55%">
+
+                <GenericTile
+                    class="sapUiTinyMarginBottom"
+                    header="Bank Balance">
+                    <TileContent>
+                        <NumericContent
+                            value="{/bankBalance}"
+                            scale="INR"
+                            indicator="Up"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMarginBottom"
+                    header="Total Deposits">
+                    <TileContent>
+                        <NumericContent
+                            value="{/totalDeposits}"
+                            scale="INR"
+                            indicator="Up"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMarginBottom"
+                    header="Total Withdrawals">
+                    <TileContent>
+                        <NumericContent
+                            value="{/totalWithdrawals}"
+                            scale="INR"
+                            indicator="Down"/>
+                    </TileContent>
+                </GenericTile>
+
+                <GenericTile header="Cash Flow">
+                    <TileContent>
+                        <NumericContent
+                            value="{/cashFlow}"
+                            scale="INR"/>
+                    </TileContent>
+                </GenericTile>
+
+            </VBox>
+
+        </HBox>
+
+        <Title
+            text="Transaction Records"
+            class="sapUiMediumMarginTop"/>
+
+        <Table items="{/transactions}">
+            <columns>
+                <Column><Text text="Account ID"/></Column>
+                <Column><Text text="Customer"/></Column>
+                <Column><Text text="Type"/></Column>
+                <Column><Text text="Amount"/></Column>
+                <Column><Text text="Balance"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{accountId}"/>
+                        <Text text="{name}"/>
+                        <Text text="{type}"/>
+                        <Text text="{amount}"/>
+                        <Text text="{balance}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+                <Title text="Department Allocations" class="sapUiMediumMarginTop"/>
+
+                <HBox class="sapUiSmallMarginTop" fitContainer="true">
+                    <Select id="deptSelect" items="{/departments}">
+                        <core:Item key="{dept_id}" text="{name}" />
+                    </Select>
+
+                    <Input id="deptAmount" type="Number" placeholder="Amount" class="sapUiSmallMarginEnd"/>
+
+                    <Button text="Allocate to Dept" press="onAllocateToDept" type="Accept" class="sapUiTinyMarginEnd"/>
+                    <Button text="Collect from Dept" press="onCollectFromDept" type="Emphasized"/>
+                </HBox>
+
+                <Table items="{/departments}" class="sapUiMediumMarginTop">
+                    <columns>
+                        <Column><Text text="Dept ID"/></Column>
+                        <Column><Text text="Name"/></Column>
+                        <Column><Text text="Balance"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{dept_id}"/>
+                                <Text text="{name}"/>
+                                <Text text="{balance}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+    </VBox>
+
+</mvc:View>

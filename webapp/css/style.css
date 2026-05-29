@@ -1,0 +1,27 @@
+.sapUiSmallMargin {
+    margin: 1rem;
+}
+
+.dashboardPage,
+.loanPage,
+.customerPage {
+    max-width: 1000px;
+}
+
+.sapUiMediumMarginTop {
+    margin-top: 1.5rem;
+}
+
+.sapUiSmallMarginEnd {
+    margin-right: 1rem;
+}
+
+.sapUiTinyMarginBottom {
+    margin-bottom: 0.75rem;
+}
+
+.sapUiMediumMarginTop .sapMSelect,
+.sapUiMediumMarginTop .sapMInput,
+.sapUiMediumMarginTop .sapMTextArea {
+    width: 100%;
+}
